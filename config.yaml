@@ -1,5 +1,5 @@
 invokerPackage: Aternos\ModrinthApi
-artifactVersion: 5.0.1
+artifactVersion: 5.0.2
 generatorName: php-nextgen
 outputDir: .
 sourceFolder: src
