@@ -484,14 +484,10 @@ class GetLatestVersionsFromHashesBody implements ModelInterface, ArrayAccess, Js
             throw new InvalidArgumentException('non-nullable version_types cannot be null');
         }
         $allowedValues = self::getVersionTypesAllowableValues();
-        if (array_diff($version_types, $allowedValues)) {
-            throw new InvalidArgumentException(
-                sprintf(
-                    "Invalid value for 'version_types', must be one of '%s'",
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        $version_types = array_map(
+            fn($value) => in_array($value, $allowedValues, true) ? $value : self::VERSION_TYPES_UNKNOWN_DEFAULT_OPEN_API,
+            $version_types
+        );
         $this->container['version_types'] = $version_types;
 
         return $this;

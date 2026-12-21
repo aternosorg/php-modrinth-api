@@ -705,14 +705,10 @@ class ProjectResult implements ModelInterface, ArrayAccess, JsonSerializable
             throw new InvalidArgumentException('non-nullable all_project_types cannot be null');
         }
         $allowedValues = self::getAllProjectTypesAllowableValues();
-        if (array_diff($all_project_types, $allowedValues)) {
-            throw new InvalidArgumentException(
-                sprintf(
-                    "Invalid value for 'all_project_types', must be one of '%s'",
-                    implode("', '", $allowedValues)
-                )
-            );
-        }
+        $all_project_types = array_map(
+            fn($value) => in_array($value, $allowedValues, true) ? $value : self::ALL_PROJECT_TYPES_UNKNOWN_DEFAULT_OPEN_API,
+            $all_project_types
+        );
         $this->container['all_project_types'] = $all_project_types;
 
         return $this;
